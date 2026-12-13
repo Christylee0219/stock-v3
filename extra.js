@@ -13,16 +13,16 @@ function draw(){
   let s='';
   for(let i=0;i<=5;i++){
     let p=mn+span*i/5;
-    s+=`<path d="M${left} ${y(p)}H${w-right}" stroke="rgba(212,175,55,0.18)"/><text x="5" y="${y(p)+4}" fill="#c9bfa3" font-size="12">${p.toFixed(2)}</text>`;
+    s+=`<path d="M${left} ${y(p)}H${w-right}" stroke="rgba(217,119,6,0.18)"/><text x="5" y="${y(p)+4}" fill="#786142" font-size="12">${p.toFixed(2)}</text>`;
   }
   d.forEach((r,i)=>{
-    let col=r[4]>=r[1]?'#f87171':'#34d399';
-    s+=`<path d="M${x(i)} ${y(r[2])}V${y(r[3])}" stroke="${col}"/><rect x="${x(i)-dx*.32}" y="${Math.min(y(r[1]),y(r[4]))}" width="${dx*.64}" height="${Math.max(1,Math.abs(y(r[1])-y(r[4])))}" fill="${col}"/><rect x="${x(i)-dx*.32}" y="${390-r[5]/vm*65}" width="${dx*.64}" height="${r[5]/vm*65}" fill="${col}" opacity=".65"/>`;
-    if(i%Math.ceil(d.length/6)===0)s+=`<text x="${x(i)}" y="410" fill="#c9bfa3" font-size="11">${r[0]}</text>`;
+    let col=r[4]>=r[1]?'#dc2626':'#059669';
+    s+=`<path d="M${x(i)} ${y(r[2])}V${y(r[3])}" stroke="${col}"/><rect x="${x(i)-dx*.32}" y="${Math.min(y(r[1]),y(r[4]))}" width="${dx*.64}" height="${Math.max(1,Math.abs(y(r[1])-y(r[4])))}" fill="${col}"/><rect x="${x(i)-dx*.32}" y="${390-r[5]/vm*65}" width="${dx*.64}" height="${r[5]/vm*65}" fill="${col}" opacity=".55"/>`;
+    if(i%Math.ceil(d.length/6)===0)s+=`<text x="${x(i)}" y="410" fill="#786142" font-size="11">${r[0]}</text>`;
   });
   [5,20,60].forEach((k,j)=>{
     let pts=d.map((r,i)=>[x(i),avg(bars,start+i,k)]).filter(p=>p[1]!==null).map(p=>p[0]+','+y(p[1])).join(' ');
-    s+=`<polyline points="${pts}" fill="none" stroke="${['#fbbf24','#c084fc','#60a5fa'][j]}" stroke-width="2"/>`;
+    s+=`<polyline points="${pts}" fill="none" stroke="${['#d97706','#9333ea','#0284c7'][j]}" stroke-width="2"/>`;
   });
   c.innerHTML=s;
 }
@@ -311,10 +311,10 @@ async function loadNews(){
     $('newsInfo').textContent=`${d.symbol} ｜ 共 ${d.items.length} 則最新消息 ｜ 來源：${(d.sources||[]).join('、')} ｜ 更新時間：${d.fetchedAt}`;
     d.items.forEach(it=>{
       let card=document.createElement('div');
-      card.style.cssText='padding:10px 0;border-bottom:1px solid rgba(212,175,55,0.22)';
+      card.style.cssText='padding:10px 0;border-bottom:1px solid rgba(217,119,6,0.22)';
       let a=document.createElement('a');
       a.href=it.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent=it.title;
-      a.style.cssText='color:#fde68a;text-decoration:none;font-weight:600;display:block';
+      a.style.cssText='color:#b45309;text-decoration:none;font-weight:600;display:block';
       let meta=document.createElement('small');
       meta.textContent=`${it.publisher||it.source} ｜ ${it.publishedAt||'時間未提供'}`;
       card.append(a,meta);list.append(card);
